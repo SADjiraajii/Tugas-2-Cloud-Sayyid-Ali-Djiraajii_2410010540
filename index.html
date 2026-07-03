@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template Admin</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <header class="header">
+        <h1 class="header-title">Template Admin</h1>
+        <div class="user-info">
+            <span>Selamat datang, Admin!</span>
+            <a href="#" class="logout-btn">Logout</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h2 class="sidebar-title">Menu Utama</h2>
+            <nav>
+                <ul>
+                    <li><a href="#" class="menu-item">Dashboard</a></li>
+                    <li><a href="#" class="menu-item">Users</a></li>
+                    <li><a href="#" class="menu-item">Products</a></li>
+                    <li><a href="#" class="menu-item">Reports</a></li>
+                    <li><a href="#" class="menu-item">Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <h2 class="content-title">Dashboard</h2>
+            <div class="content-wrapper">
+                <p id="paragrafSambutan">Selamat datang di Dashboard Admin</p>
+                <div class="stats-grid">
+                    <div class="stat-card card-blue">
+                        <h3>Total Users</h3>
+                        <p>10</p>
+                    </div>
+                    <div class="stat-card card-green">
+                        <h3>Total Products</h3>
+                        <p>567</p>
+                    </div>
+                    <div class="stat-card card-yellow">
+                        <h3>Sales Today</h3>
+                        <p>34</p>
+                    </div>
+                </div>
+                
+                <hr>
+
+                <p id="paragrafTarget">Lorem ipsum dolor sit amet consectetur adipisicing elit. Esse r</p>
+                <button id="tombolUbah" class="logout-btn">Ubah Teks</button>
+                
+                <hr>
+
+                <div class="galeri-container">
+                    <h2>Galeri Pemandangan</h2>
+                    <img id="gambarBesar" src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=500" alt="Gambar air terjun yang deras di antara bebatuan">
+                    
+                    <div class="thumbnails">
+                        <img class="thumbnail" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=100" alt="Gambar pemandangan danau yang luas">
+                        <img class="thumbnail" src="https://images.unsplash.com/photo-1511884642898-4c92249e20b6?w=100" alt="Gambar pemandangan hutan berkabut dari atas">
+                        <img class="thumbnail" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=100" alt="Gambar pemandangan gunung dengan danau biru">
+                        <img class="thumbnail" src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=100" alt="Gambar air terjun yang deras di antara bebatuan">
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; Copyright 2025 | Raji</p>
+    </footer>
+
+    <script>
+        // JavaScript untuk perubahan gaya paragraf
+        const tombolGaya = document.getElementById('tombolUbah');
+        const paragrafTarget = document.getElementById('paragrafTarget');
+        const paragrafSambutan = document.getElementById('paragrafSambutan');
+
+        tombolGaya.addEventListener('click', function() {
+            // Cek status saat ini untuk memicu perubahan teks/gaya
+            if (paragrafTarget.innerHTML.includes('Lorem ipsum')) {
+                // Ubah teks dan gaya
+                paragrafTarget.innerHTML = 'Teks dan gaya sudah diubah!';
+                paragrafTarget.style.color = 'blue';
+                paragrafTarget.style.fontSize = '20px';
+                paragrafTarget.style.backgroundColor = '#e0e0e0';
+                paragrafTarget.style.padding = '10px';
+                paragrafTarget.style.fontStyle = 'normal';
+                
+                // Ubah teks tombol
+                tombolGaya.innerHTML = 'Kembalikan Teks';
+                paragrafSambutan.style.display = 'none'; 
+            } else {
+                // Kembalikan teks dan gaya ke awal
+                paragrafTarget.innerHTML = 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Esse r';
+                paragrafTarget.style.color = 'var(--text-light)';
+                paragrafTarget.style.fontSize = '1rem';
+                paragrafTarget.style.fontStyle = 'italic';
+                paragrafTarget.style.backgroundColor = 'transparent';
+                paragrafTarget.style.padding = '0';
+
+                // Ubah teks tombol
+                tombolGaya.innerHTML = 'Ubah Teks';
+                paragrafSambutan.style.display = 'block'; 
+            }
+        });
+
+
+        // JavaScript untuk fungsionalitas galeri
+        const gambarBesar = document.getElementById('gambarBesar');
+        const thumbnails = document.querySelectorAll('.thumbnail');
+
+        thumbnails.forEach(function(thumb) {
+            thumb.addEventListener('click', function() {
+                // Ambil URL gambar kecil
+                const sumberGambarKecil = thumb.src;
+
+                // Ubah URL gambar besar (ganti 'w=100' menjadi 'w=500')
+                gambarBesar.src = sumberGambarKecil.replace('w=100', 'w=500');
+
+                // Ganti juga teks alt
+                gambarBesar.alt = thumb.alt;
+            });
+        });
+    </script>
+</body>
+</html>
